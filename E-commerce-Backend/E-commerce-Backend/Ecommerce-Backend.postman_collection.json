@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "E-Commerce Backend API",
+    "_postman_id": "ecommerce-backend-local",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "productId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Local Product CRUD",
+      "item": [
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Wireless Headphones\",\n  \"price\": 1499.0,\n  \"description\": \"Bluetooth headphones with a comfortable fit.\",\n  \"category\": \"electronics\",\n  \"image\": \"https://example.com/headphones.jpg\"\n}"
+            },
+            "url": "{{baseUrl}}/api/products"
+          }
+        },
+        {
+          "name": "Get All Products - Page 0",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products?page=0&size=10"
+          }
+        },
+        {
+          "name": "Get Product By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/{{productId}}"
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Headphones\",\n  \"price\": 1599.0,\n  \"description\": \"Updated product description.\",\n  \"category\": \"electronics\",\n  \"image\": \"https://example.com/updated.jpg\"\n}"
+            },
+            "url": "{{baseUrl}}/api/products/{{productId}}"
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/products/{{productId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "FakeStore API",
+      "item": [
+        {
+          "name": "Get External Products",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/fakestore/products"
+          }
+        },
+        {
+          "name": "Get External Product By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/fakestore/products/1"
+          }
+        }
+      ]
+    }
+  ]
+}
